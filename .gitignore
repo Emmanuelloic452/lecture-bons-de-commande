@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Etat local : base d'apprentissage et journal, propres a chaque poste
+etat/
+
+# Donnees reelles : fiches clients, base d'offres, documents recus.
+# Elles appartiennent au client et ne sont jamais versionnees.
+donnees/
+*.db-journal
+
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store

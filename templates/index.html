@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR-OCR · Lecture de bons de commande</title>
+  <!-- Chargement du CSS depuis /static/ -->
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- Chargement du JS depuis /static/ -->
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="titre">
+      <div>
+        <h1>AR-OCR : lecture de bons de commande</h1>
+        <p class="sous">Lecture des commandes, identification du client, rapprochement avec l'offre.</p>
+      </div>
+      <div class="sante" id="sante" aria-live="polite">
+        <span class="pastille">Vérification du serveur…</span>
+      </div>
+    </div>
+    <div class="ligne" aria-hidden="true">
+      <div class="bobine g">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#2b3f54" stroke="#9aa7b3" stroke-width="2"/>
+          <circle cx="32" cy="32" r="21" fill="none" stroke="#b8693a" stroke-width="9"/>
+          <circle cx="32" cy="32" r="9" fill="#14212e" stroke="#d4a63c" stroke-width="2"/>
+          <path d="M32 23v18M23 32h18" stroke="#9aa7b3" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="bande"></div>
+      <div class="bobine">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#2b3f54" stroke="#9aa7b3" stroke-width="2"/>
+          <circle cx="32" cy="32" r="21" fill="none" stroke="#d4a63c" stroke-width="9"/>
+          <circle cx="32" cy="32" r="9" fill="#14212e" stroke="#c9d1d8" stroke-width="2"/>
+          <path d="M32 23v18M23 32h18" stroke="#9aa7b3" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="carte" aria-label="Déposer des bons de commande">
+      <div class="depot">
+        <label class="zone" id="zone">
+          <svg viewBox="0 0 34 34" fill="none" stroke="#b8693a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h12l6 6v22H9z"/>
+            <path d="M21 3v6h6M17 25V14m-5 5 5-5 5 5"/>
+          </svg>
+          <div>
+            <b>Déposez vos PDF ici</b>
+            <span id="aide">ou cliquez pour les choisir. Les scans prennent environ 12 secondes par page.</span>
+          </div>
+          <input type="file" id="fichier" accept=".pdf,application/pdf" multiple>
+        </label>
+        <div class="actions">
+          <button class="btn primaire" id="go" disabled>Analyser</button>
+          <a class="btn second" href="/export.xlsx" id="export-excel">Exporter en Excel</a>
+          <a class="btn second" href="/export.json" id="export-json">Exporter en JSON</a>
+        </div>
+      </div>
+      <div class="fichiers" id="liste"></div>
+    </section>
+
+    <div class="alerte" id="erreur" role="alert" hidden></div>
+    <div class="chrono" id="chrono" hidden><i></i></div>
+
+    <section class="chiffres" aria-label="Résumé">
+      <div class="carte chiffre c1"><b data-k="n">0</b><span>BC analysés</span></div>
+      <div class="carte chiffre c2"><b data-k="score">0</b><span>Fiabilité moyenne</span></div>
+      <div class="carte chiffre c3"><b data-k="sur">0</b><span>Offres confirmées ou probables</span></div>
+      <div class="carte chiffre c4"><b data-k="agent">0</b><span>À vérifier par l'agent</span></div>
+    </section>
+
+    <div class="entete-tab">
+      <h2>Commandes analysées</h2>
+      <span class="petit" id="compte"></span>
+    </div>
+
+    <div class="carte defile">
+      <table>
+        <thead><tr id="tete"></tr></thead>
+        <tbody id="corps"></tbody>
+      </table>
+      <div class="vide-tab" id="vide">
+        <b>Aucun bon de commande analysé</b>
+        Déposez un ou plusieurs PDF pour remplir le tableau.
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

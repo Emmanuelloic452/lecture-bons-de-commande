@@ -1,0 +1,13 @@
+line-length = 100
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+# lecteur.py et nombres.py sont du parsing dense, ecrit avant ces regles.
+# Les renommer pour satisfaire le lint casserait du code qui fonctionne et
+# qui est couvert par les tests : la regle plie, pas le code.
+"arocr/lecteur.py" = ["E741", "B007"]
+"arocr/nombres.py" = ["B007"]

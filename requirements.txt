@@ -1,0 +1,6 @@
+flask>=3.0
+openpyxl>=3.1
+pytesseract>=0.3.10
+pillow>=10.0
+pyyaml>=6.0
+reportlab>=4.0        # uniquement pour generer le jeu de demonstration

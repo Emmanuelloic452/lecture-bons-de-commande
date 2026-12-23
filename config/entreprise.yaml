@@ -1,0 +1,21 @@
+# Identite de l'entreprise qui RECOIT les bons de commande.
+#
+# Un bon de commande porte les identifiants de deux societes : celle qui
+# commande et celle qui vend. Sans cette liste, le programme risque de
+# reconnaitre sa propre entreprise comme cliente et de rapprocher n'importe
+# quoi. Ces valeurs changent d'un deploiement a l'autre, et surtout elles
+# n'ont rien a faire dans du code publie : elles vivent ici.
+#
+# Les valeurs ci-dessous sont celles du jeu de demonstration. En deploiement,
+# remplacer par celles de l'entreprise, ou pointer AROCR_CONFIG vers un autre
+# fichier garde hors du depot.
+
+entreprise:
+  nom: "Precision Metal Works"
+  tva:
+    - "FR00000000000"
+  siren:
+    - "000000000"
+  domaines:
+    - "precision-metal-works.example"
+    - "pmw.example"
